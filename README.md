@@ -1,9 +1,9 @@
 # DEFENCE EXAMS INDIA — MASTER PREPARATION PLATFORM
 
 > **NDA • CDS • AFCAT • Agniveer (Army, Navy, Air Force) • Indian Coast Guard • Defence Technical Entries • SSB • Physical & Medical Preparation**  
-> *Complete Syllabus, Notifications, Books, PYQs, 8,750+ Practice Questions, Mock Tests, Current Affairs, Physical Standards & SSB Mastery*
+> *Complete Syllabus, Notifications, Books, PYQs, 10,000+ Practice Questions, Mock Tests, Current Affairs, Physical Standards & SSB Mastery*
 
-[![Deploy to GitHub Pages](https://github.com/ragha-exp/defence-exams-india/actions/workflows/deploy.yml/badge.svg)](https://github.com/ragha-exp/defence-exams-india/actions/workflows/deploy.yml)
+[![Deploy to GitHub Pages](https://github.com/raghavendra-exp/defence-exams-india/actions/workflows/deploy.yml/badge.svg)](https://github.com/raghavendra-exp/defence-exams-india/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Bilingual](https://img.shields.io/badge/Language-English%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80-orange)](#bilingual-support)
 [![PWA Ready](https://img.shields.io/badge/PWA-Ready%20%26%20Offline-emerald)](#pwa-support)
@@ -36,7 +36,7 @@ Dedicated syllabi, selection stages, and branch breakdowns for:
 - **Indian Coast Guard (ICG)**: Navik (General Duty), Navik (Domestic Branch), Yantrik (Mechanical/Electrical/Electronics), Assistant Commandant.
 - **Defence Technical Entries**: 10+2 TES (Army), 10+2 B.Tech (Navy), TGC (Technical Graduate Course), SSC-Tech, UES, and CDAC.
 
-### 3. 🎯 8,750+ Syllabus-Aligned Question Bank & Practice Engine
+### 3. 🎯 10,000+ Syllabus-Aligned Question Bank & Practice Engine
 - **Categorized by exam and subject**: Mathematics, GAT, English, General Science (Physics, Chemistry, Biology), History, Geography, Polity, Defence GK, Reasoning, and Numerical Ability.
 - **Clear origin labels**: Transparently badged as `VERIFIED PYQ`, `PYQ-STYLE`, or `ORIGINAL PRACTICE`.
 - **Instant feedback**: Detailed bilingual explanations, shortcut hints, and one-click bookmarking or adding to the Error Notebook.
@@ -115,7 +115,7 @@ The entire platform offers immediate switching between English and हिंद�
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/ragha-exp/defence-exams-india.git
+git clone https://github.com/raghavendra-exp/defence-exams-india.git
 
 # Navigate into project directory
 cd defence-exams-india
@@ -129,8 +129,12 @@ npm run dev
 
 Visit `http://localhost:5173` in your browser.
 
-### Building for Production
+### Validating Question Data & Building for Production
 ```bash
+# Validate 10,000-question chunk integrity & schema
+npm run validate:data
+
+# Build TypeScript & Vite production bundle
 npm run build
 ```
 This compiles TypeScript types (`tsc -b`) and generates the optimized production bundle in `./dist`.

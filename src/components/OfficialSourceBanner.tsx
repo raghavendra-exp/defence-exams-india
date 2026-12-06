@@ -12,7 +12,7 @@ interface OfficialSourceBannerProps {
 export const OfficialSourceBanner: React.FC<OfficialSourceBannerProps> = ({
   sourceName = 'Official Government of India Recruitment Portals (UPSC / Armed Forces / ICG)',
   sourceUrl = 'https://upsc.gov.in',
-  lastVerified = '2026-09-28',
+  lastVerified = '2026-12-06',
   authority = 'Ministry of Defence & Union Public Service Commission'
 }) => {
   const { lang, t } = useLanguage();

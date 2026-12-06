@@ -2,6 +2,20 @@ import { CutoffRecord } from '../../types';
 
 export const officialCutoffsList: CutoffRecord[] = [
   {
+    id: 'cut-cds-ima-2024-2',
+    examId: 'cds',
+    year: '2024 CDS II',
+    paperOrStage: 'Indian Military Academy (IMA)',
+    category: 'All India',
+    minimumQualifying: '20% marks in each of the three papers (English, GK, Elementary Maths)',
+    writtenCutoff: 117,
+    finalRecommendedCutoff: 241,
+    maxMarks: 600,
+    source: 'UPSC Official CDS (II) 2024 Marks of Recommended Candidates',
+    notes: 'Written exam cutoff was 117 out of 300 marks; final recommended aggregate was 241 out of 600 marks (300 Written + 300 SSB).',
+    notesHi: 'सीडीएस II 2024 आईएमए लिखित कटऑफ 300 में से 117 तथा अंतिम मेरिट 600 में से 241 अंक रही।'
+  },
+  {
     id: 'cut-nda-2024-1',
     examId: 'nda',
     year: '2024 NDA I',

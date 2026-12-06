@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   AlertCircle, 
   Trash2, 
@@ -11,9 +11,9 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useUserProgress } from '../context/UserProgressContext';
-import { allQuestions } from '../data/questions';
+import { allQuestions, loadExamQuestions } from '../data/questions';
 import { Breadcrumb } from '../components/Breadcrumb';
-import { MistakeCategory } from '../types';
+import { MistakeCategory, Question } from '../types';
 
 interface ErrorNotebookPageProps {
   onNavigate: (routeId: string, params?: Record<string, string>) => void;
@@ -23,11 +23,36 @@ export const ErrorNotebookPage: React.FC<ErrorNotebookPageProps> = ({ onNavigate
   const { lang, t } = useLanguage();
   const { progress, updateMistakeType, markErrorReviewed, removeErrorItem } = useUserProgress();
   const [selectedFilter, setSelectedFilter] = useState<string>('all');
+  const [loadedQuestionsMap, setLoadedQuestionsMap] = useState<Record<string, Question>>(() => {
+    const initial: Record<string, Question> = {};
+    allQuestions.forEach(q => { initial[q.id] = q; });
+    return initial;
+  });
 
-  const errorItemsWithQ = progress.errorNotebook.map((item) => {
-    const q = allQuestions.find(ques => ques.id === item.questionId);
-    return { item, question: q };
-  }).filter(entry => entry.question !== undefined);
+  // Lazily load question chunks for any logged error exams not yet in memory
+  useEffect(() => {
+    const examsNeeded = Array.from(new Set(progress.errorNotebook.map(e => e.exam).filter(Boolean)));
+    if (examsNeeded.length === 0) return;
+
+    let isMounted = true;
+    Promise.all(examsNeeded.map(ex => loadExamQuestions(ex))).then(chunks => {
+      if (!isMounted) return;
+      setLoadedQuestionsMap(prev => {
+        const next = { ...prev };
+        chunks.flat().forEach(q => { next[q.id] = q; });
+        return next;
+      });
+    });
+
+    return () => { isMounted = false; };
+  }, [progress.errorNotebook]);
+
+  const errorItemsWithQ = useMemo(() => {
+    return progress.errorNotebook.map((item) => {
+      const q = loadedQuestionsMap[item.questionId];
+      return { item, question: q };
+    }).filter(entry => entry.question !== undefined);
+  }, [progress.errorNotebook, loadedQuestionsMap]);
 
   const filteredItems = errorItemsWithQ.filter(({ item }) => {
     if (selectedFilter === 'all') return true;

@@ -212,7 +212,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                       <div
                         key={q.id}
                         onClick={() => {
-                          onNavigate('practice');
+                          onNavigate('practice', { examId: q.exam === 'all' ? 'nda' : q.exam });
                           onClose();
                         }}
                         className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-blue-500/10 cursor-pointer border border-slate-200/60 dark:border-slate-700/60"
@@ -231,6 +231,67 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                       </div>
                     ))}
                   </div>
+                </div>
+              )}
+
+              {/* Books */}
+              {searchResults.books.length > 0 && (
+                <div>
+                  <h4 className="text-[11px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <BookOpen className="h-4 w-4" />
+                    <span>{lang === 'hi' ? 'मानक पुस्तकें एवं संसाधन' : 'Standard Books & Resources'}</span>
+                  </h4>
+                  <div className="space-y-1.5">
+                    {searchResults.books.map(b => (
+                      <div
+                        key={b.id}
+                        onClick={() => {
+                          onNavigate('books');
+                          onClose();
+                        }}
+                        className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-purple-500/10 cursor-pointer border border-slate-200/60 dark:border-slate-700/60"
+                      >
+                        <div className="font-bold text-slate-900 dark:text-white">{lang === 'hi' ? b.titleHi : b.title}</div>
+                        <div className="text-xs text-slate-500">{b.publisher} • {b.subject}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Notifications */}
+              {searchResults.notifications.length > 0 && (
+                <div>
+                  <h4 className="text-[11px] font-bold text-red-600 dark:text-red-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                    <GraduationCap className="h-4 w-4" />
+                    <span>{lang === 'hi' ? 'लाइव भर्ती अधिसूचनाएं' : 'Live Notifications'}</span>
+                  </h4>
+                  <div className="space-y-1.5">
+                    {searchResults.notifications.map(n => (
+                      <div
+                        key={n.id}
+                        onClick={() => {
+                          onNavigate('notifications');
+                          onClose();
+                        }}
+                        className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-red-500/10 cursor-pointer border border-slate-200/60 dark:border-slate-700/60"
+                      >
+                        <div className="font-bold text-slate-900 dark:text-white">{lang === 'hi' ? n.titleHi : n.title}</div>
+                        <div className="text-xs text-slate-500 line-clamp-1">{lang === 'hi' ? n.summaryHi : n.summary}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {searchResults.exams.length === 0 &&
+                searchResults.exercises.length === 0 &&
+                searchResults.ops.length === 0 &&
+                searchResults.questions.length === 0 &&
+                searchResults.books.length === 0 &&
+                searchResults.notifications.length === 0 && (
+                <div className="text-center py-8 text-slate-400">
+                  {lang === 'hi' ? 'कोई मिलान नहीं मिला। कोई अन्य शब्द खोजें।' : 'No matching records found. Try another keyword.'}
                 </div>
               )}
             </>

@@ -13,7 +13,7 @@ export const agniveerAirForceExamData: DefenceExam = {
   officialSource: {
     name: 'Indian Air Force Agniveervayu Official Notification',
     url: 'https://agnipathvayu.cdac.in',
-    lastVerified: '2026-09-12',
+    lastVerified: '2026-12-06',
     authority: 'Central Airmen Selection Board (CASB), Brar Square, New Delhi'
   },
   overview: 'Agniveervayu is the recruitment gateway for airmen in the Indian Air Force under the Agnipath scheme for unmarried Indian male and female citizens. Candidates can apply for Science Subjects, Other than Science Subjects, or Both Science & Other Than Science. The selection system includes Phase I: Online Test -> Phase II: Physical Fitness Test (PFT), Adaptability Test-I & Adaptability Test-II -> Phase III: Mandatory Medical Examination.',

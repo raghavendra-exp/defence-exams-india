@@ -13,7 +13,7 @@ export const cdsExamData: DefenceExam = {
   officialSource: {
     name: 'UPSC Official CDS Notification',
     url: 'https://upsc.gov.in',
-    lastVerified: '2026-09-15',
+    lastVerified: '2026-12-06',
     authority: 'Union Public Service Commission, New Delhi'
   },
   overview: 'The Combined Defence Services (CDS) Examination is conducted by UPSC for recruiting officers into the Indian Military Academy (IMA), Indian Naval Academy (INA), Air Force Academy (AFA), and Officers Training Academy (OTA - Men & Women). It offers both Permanent Commission (through IMA, INA, AFA) and Short Service Commission (through OTA).',

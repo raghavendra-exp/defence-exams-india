@@ -32,9 +32,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
   const { lang, t } = useLanguage();
   const { progress } = useUserProgress();
 
-  // Daily Challenge Question
+  // Daily Challenge Question (rotates by calendar day)
   const [dailyAnswered, setDailyAnswered] = useState<number | null>(null);
-  const dailyQuestion = dailyChallengeQuestions[12] || dailyChallengeQuestions[0];
+  const daySeed = Math.floor(Date.now() / (1000 * 60 * 60 * 24));
+  const dailyQuestion = dailyChallengeQuestions[daySeed % dailyChallengeQuestions.length] || dailyChallengeQuestions[0];
 
   const mottos = [
     { arm: lang === 'hi' ? 'भारतीय सेना' : 'Indian Army', motto: 'Seva Paramo Dharmah', mottoHi: 'सेवा परमो धर्मः', meaning: 'Service Before Self' },
@@ -71,8 +72,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
 
           <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
             {lang === 'hi' 
-              ? 'एनडीए, सीडीएस, एएफकैट, अग्निवीर (आर्मी/नेवी/एयरफोर्स), तटरक्षक बल एवं तकनीकी प्रविष्टियों का आधिकारिक पाठ्यक्रम, 8,700+ प्रश्न, 5-दिवसीय एसएसबी गाइड, एवं सटीक पात्रता खोजक।'
-              : 'Complete preparation ecosystem for NDA, CDS, AFCAT, Agniveer (Army/Navy/Air Force), Indian Coast Guard & Technical Entries. Official Syllabus, 8,700+ Practice Questions, 5-Day SSB Lab & Physical Fitness Standards.'}
+              ? 'एनडीए, सीडीएस, एएफकैट, अग्निवीर (आर्मी/नेवी/एयरफोर्स), तटरक्षक बल एवं तकनीकी प्रविष्टियों का आधिकारिक पाठ्यक्रम, 10,000+ प्रश्न, 5-दिवसीय एसएसबी गाइड, एवं सटीक पात्रता खोजक।'
+              : 'Complete preparation ecosystem for NDA, CDS, AFCAT, Agniveer (Army/Navy/Air Force), Indian Coast Guard & Technical Entries. Official Syllabus, 10,000+ Practice Questions, 5-Day SSB Lab & Physical Fitness Standards.'}
           </p>
 
           {/* Mottos grid */}
@@ -379,7 +380,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
             onClick={() => onNavigate('practice')}
             className="w-full mt-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-amber-600 hover:text-white text-slate-800 dark:text-slate-200 font-bold text-xs transition-colors text-center"
           >
-            {lang === 'hi' ? 'और अधिक प्रश्न हल करें (8,700+)' : 'Practice More Questions (8,700+)'}
+            {lang === 'hi' ? 'और अधिक प्रश्न हल करें (10,000+)' : 'Practice More Questions (10,000+)'}
           </button>
         </div>
       </div>

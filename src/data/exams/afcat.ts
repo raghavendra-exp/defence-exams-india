@@ -13,7 +13,7 @@ export const afcatExamData: DefenceExam = {
   officialSource: {
     name: 'Indian Air Force Official AFCAT Notification',
     url: 'https://afcat.cdac.in',
-    lastVerified: '2026-09-10',
+    lastVerified: '2026-12-06',
     authority: 'Indian Air Force, Air Headquarters, New Delhi'
   },
   overview: 'AFCAT is conducted by the Indian Air Force for commissioning commissioned officers in Flying and Ground Duty (Technical and Non-Technical) branches. Both men and women can apply for Short Service Commission (SSC) and Permanent Commission as notified. Selection includes Online AFCAT Examination -> AFSB Testing -> Medical Examination -> All India Merit List.',

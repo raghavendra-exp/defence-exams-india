@@ -19,7 +19,7 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { useUserProgress } from '../context/UserProgressContext';
 import { allDefenceExams } from '../data/exams';
-import { allQuestions, loadExamQuestions } from '../data/questions';
+import { allQuestions, loadExamQuestions, doesQuestionMatchExam } from '../data/questions';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { MistakeCategory, Question } from '../types';
 
@@ -35,12 +35,20 @@ export const PracticePage: React.FC<PracticePageProps> = ({
   const { lang, t } = useLanguage();
   const { bookmarkQuestion, unbookmarkQuestion, isBookmarked, addErrorNotebookItem } = useUserProgress();
 
+  const toUiExamId = (id: string) => (id === 'agniveer-air-force' ? 'agniveer-airforce' : id);
+
   // Filters
-  const [selectedExam, setSelectedExam] = useState<string>(initialExamId);
+  const [selectedExam, setSelectedExam] = useState<string>(toUiExamId(initialExamId));
   const [selectedSubject, setSelectedSubject] = useState<string>('all');
   const [selectedSourceType, setSelectedSourceType] = useState<string>('all');
   const [testLimit, setTestLimit] = useState<number>(30);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
+
+  // Sync if user navigates to practice with a different examId
+  useEffect(() => {
+    setSelectedExam(toUiExamId(initialExamId));
+    setSelectedSubject('all');
+  }, [initialExamId]);
 
   // Dynamic question loading
   const [examQuestions, setExamQuestions] = useState<Question[]>(allQuestions);
@@ -58,6 +66,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
       });
     } else {
       setExamQuestions(allQuestions);
+      setIsLoading(false);
     }
     return () => { isMounted = false; };
   }, [selectedExam]);
@@ -76,7 +85,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
 
   // Filtered questions
   const filteredQuestions = useMemo(() => {
-    let list = examQuestions.filter(q => selectedExam === 'all' || q.exam === selectedExam || q.exam === 'all');
+    let list = examQuestions.filter(q => doesQuestionMatchExam(q.exam, selectedExam));
     if (selectedSubject !== 'all') {
       list = list.filter(q => q.subject.toLowerCase() === selectedSubject.toLowerCase());
     }
@@ -92,7 +101,7 @@ export const PracticePage: React.FC<PracticePageProps> = ({
   const availableSubjects = useMemo(() => {
     const subs = new Set<string>();
     examQuestions
-      .filter(q => selectedExam === 'all' || q.exam === selectedExam)
+      .filter(q => doesQuestionMatchExam(q.exam, selectedExam))
       .forEach(q => subs.add(q.subject));
     return Array.from(subs);
   }, [examQuestions, selectedExam]);

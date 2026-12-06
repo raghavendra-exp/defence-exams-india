@@ -13,7 +13,7 @@ export const coastGuardExamData: DefenceExam = {
   officialSource: {
     name: 'Indian Coast Guard Official Recruitment Portal',
     url: 'https://joinindiancoastguard.cdac.in',
-    lastVerified: '2026-09-14',
+    lastVerified: '2026-12-06',
     authority: 'Directorate of Recruitment, Coast Guard Headquarters, New Delhi'
   },
   overview: 'The Indian Coast Guard (ICG) protects India’s maritime interests and enforces maritime law across its 7,516 km coastline and Exclusive Economic Zone (EEZ). It recruits Enrolled Personnel as Navik (General Duty), Navik (Domestic Branch), and Yantrik (Mechanical, Electrical, Electronics), as well as Gazetted Officers as Assistant Commandant through CGCAT. Selection includes Computer Based Test -> Physical Fitness Test -> Document Verification -> Medical Examination.',

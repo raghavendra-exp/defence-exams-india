@@ -80,7 +80,7 @@ export const App: React.FC = () => {
 
   const handleNavigate = (routeId: string, params?: Record<string, string>) => {
     const cleanRoute = routeId.replace(/^exam-/, '');
-    const isExamDirect = ['nda', 'cds', 'afcat', 'agniveer-army', 'agniveer-navy', 'agniveer-air-force', 'coast-guard', 'technical-entries'].includes(cleanRoute);
+    const isExamDirect = ['nda', 'cds', 'afcat', 'agniveer-army', 'agniveer-navy', 'agniveer-airforce', 'agniveer-air-force', 'coast-guard', 'technical-entries'].includes(cleanRoute);
     
     const targetRoute = isExamDirect ? 'exam-detail' : routeId;
     const finalParams = isExamDirect ? { examId: cleanRoute, ...(params || {}) } : (params || {});
@@ -211,7 +211,7 @@ export const App: React.FC = () => {
                 </button>
               </div>
               <span className="text-slate-400">
-                PWA Ready • Offline Supported • Version 2026.1
+                PWA Ready • Offline Supported • Version 2026.12
               </span>
             </div>
           </footer>

@@ -13,7 +13,7 @@ export const technicalEntriesExamData: DefenceExam = {
   officialSource: {
     name: 'Indian Armed Forces Direct Officer Entries Official Portal',
     url: 'https://joinindianarmy.nic.in',
-    lastVerified: '2026-09-22',
+    lastVerified: '2026-12-06',
     authority: 'Army, Navy & Air Force Headquarters'
   },
   overview: 'The Indian Armed Forces offer premier direct entry routes without a written entrance examination, where candidates are shortlisted directly for the 5-Day SSB Interview based on JEE (Main) ranks, Engineering Degree cutoff percentages, or NCC "C" Certificate grading. Major schemes include 10+2 TES (Army), 10+2 B.Tech (Navy), TGC (Technical Graduate Course - Army), SSC Tech (Men & Women), and NCC Special Entry Scheme.',

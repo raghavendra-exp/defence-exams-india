@@ -13,7 +13,7 @@ export const agniveerNavyExamData: DefenceExam = {
   officialSource: {
     name: 'Indian Navy Official Sailor Recruitment Notification',
     url: 'https://joinindiannavy.gov.in',
-    lastVerified: '2026-09-18',
+    lastVerified: '2026-12-06',
     authority: 'Directorate of Manpower Planning and Recruitment, Naval Headquarters, New Delhi'
   },
   overview: 'The Indian Navy recruits sailors as Agniveers across two principal entries: Agniveer SSR (Senior Secondary Recruit) and Agniveer MR (Matric Recruit). Open to both unmarried male and female candidates. Selection comprises Stage I: Indian Navy Entrance Test (INET - Computer Based Test) -> Stage II: Physical Fitness Test (PFT), Written Test & Recruitment Medical -> Stage III: Final Medical Examination at INS Chilka.',

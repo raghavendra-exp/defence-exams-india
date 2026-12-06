@@ -753,9 +753,7 @@ targetExamList.forEach((k) => {
   console.log(`Wrote chunk for ${k}: ${examQs.length} questions`);
 });
 
-// Also write minified complete allQuestions.json for fallback / full offline cache
-const jsonFilePath = path.join(TARGET_DIR, 'allQuestions.json');
-fs.writeFileSync(jsonFilePath, JSON.stringify(allQuestions), 'utf8');
+// Legacy monolithic allQuestions.json omitted to keep git repo & builds lightweight (all 10,000 questions live in chunks/*.json)
 
 // 2. Write curatedQuestions.ts (synchronously bundled, lightweight ~80KB)
 const curatedTsPath = path.join(TARGET_DIR, 'curatedQuestions.ts');
@@ -783,6 +781,17 @@ import { curatedQuestions } from './curatedQuestions';
 export { curatedQuestions };
 export const allQuestions: Question[] = curatedQuestions;
 
+// Helper to normalize exam IDs (handles agniveer-airforce <-> agniveer-air-force)
+export const normalizeExamId = (examId: string): string => {
+  if (examId === 'agniveer-airforce') return 'agniveer-air-force';
+  return examId;
+};
+
+export const doesQuestionMatchExam = (questionExam: string, targetExamId: string): boolean => {
+  if (targetExamId === 'all' || questionExam === 'all') return true;
+  return normalizeExamId(questionExam) === normalizeExamId(targetExamId);
+};
+
 // Cache for dynamically loaded exam questions
 const examQuestionCache: Record<string, Question[]> = {};
 
@@ -791,13 +800,14 @@ const examQuestionCache: Record<string, Question[]> = {};
  * This keeps the initial bundle lightweight and fast on mobile devices.
  */
 export const loadExamQuestions = async (examId: string): Promise<Question[]> => {
-  if (examQuestionCache[examId]) {
-    return examQuestionCache[examId];
+  const normalizedId = normalizeExamId(examId);
+  if (examQuestionCache[normalizedId]) {
+    return examQuestionCache[normalizedId];
   }
 
   try {
     let loaded: Question[] = [];
-    switch (examId) {
+    switch (normalizedId) {
       case 'nda': {
         const mod = await import('./chunks/nda.json');
         loaded = (mod.default || mod) as Question[];
@@ -839,37 +849,40 @@ export const loadExamQuestions = async (examId: string): Promise<Question[]> => 
         break;
       }
       default:
-        loaded = curatedQuestions.filter(q => q.exam === examId || q.exam === 'all');
+        loaded = curatedQuestions.filter(q => doesQuestionMatchExam(q.exam, normalizedId));
     }
 
     if (loaded && loaded.length > 0) {
-      examQuestionCache[examId] = loaded;
+      examQuestionCache[normalizedId] = loaded;
       return loaded;
     }
   } catch (err) {
-    console.warn(\`Failed to lazy-load questions for \${examId}, falling back to curated bank:\`, err);
+    console.warn(\`Failed to lazy-load questions for \${normalizedId}, falling back to curated bank:\`, err);
   }
 
-  return curatedQuestions.filter(q => examId === 'all' || q.exam === examId || q.exam === 'all');
+  return curatedQuestions.filter(q => doesQuestionMatchExam(q.exam, normalizedId));
 };
 
 export const getQuestionsByExam = (examId: string): Question[] => {
-  if (examQuestionCache[examId]) {
-    return examQuestionCache[examId];
+  const normalizedId = normalizeExamId(examId);
+  if (examQuestionCache[normalizedId]) {
+    return examQuestionCache[normalizedId];
   }
-  return curatedQuestions.filter(q => q.exam === examId || q.exam === 'all');
+  return curatedQuestions.filter(q => doesQuestionMatchExam(q.exam, normalizedId));
 };
 
 export const getQuestionsBySubject = (examId: string, subject: string): Question[] => {
-  const base = examQuestionCache[examId] || curatedQuestions;
-  return base.filter(q => (q.exam === examId || q.exam === 'all') && q.subject.toLowerCase() === subject.toLowerCase());
+  const normalizedId = normalizeExamId(examId);
+  const base = examQuestionCache[normalizedId] || curatedQuestions;
+  return base.filter(q => doesQuestionMatchExam(q.exam, normalizedId) && q.subject.toLowerCase() === subject.toLowerCase());
 };
 
 export const getPyqQuestions = (examId?: string): Question[] => {
-  const base = examId && examQuestionCache[examId] ? examQuestionCache[examId] : curatedQuestions;
+  const normalizedId = examId ? normalizeExamId(examId) : undefined;
+  const base = normalizedId && examQuestionCache[normalizedId] ? examQuestionCache[normalizedId] : curatedQuestions;
   return base.filter(q => {
     const isPyq = q.sourceType === 'VERIFIED PYQ' || q.sourceType === 'PYQ-STYLE';
-    return examId ? isPyq && (q.exam === examId || q.exam === 'all') : isPyq;
+    return normalizedId ? isPyq && doesQuestionMatchExam(q.exam, normalizedId) : isPyq;
   });
 };
 `;

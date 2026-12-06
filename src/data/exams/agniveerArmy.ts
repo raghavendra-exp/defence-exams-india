@@ -13,7 +13,7 @@ export const agniveerArmyExamData: DefenceExam = {
   officialSource: {
     name: 'Join Indian Army Official Recruitment Notification',
     url: 'https://joinindianarmy.nic.in',
-    lastVerified: '2026-09-20',
+    lastVerified: '2026-12-06',
     authority: 'Directorate General of Recruiting, Army Headquarters, New Delhi'
   },
   overview: 'The Indian Army recruits enrolled soldiers as Agniveers under the Agnipath scheme for a period of 4 years. Based on organizational requirements and operational policies, up to 25% of each batch is enrolled into the regular cadre of the Indian Army as permanent soldiers after completion of 4 years. The recruitment process includes Online Common Entrance Examination (CEE) -> Physical Fitness Test (PFT) at Rally -> Physical Measurement -> Medical Examination -> Final Merit List.',

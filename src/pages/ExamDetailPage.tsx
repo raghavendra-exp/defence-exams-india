@@ -32,6 +32,10 @@ export const ExamDetailPage: React.FC<ExamDetailPageProps> = ({
   const { lang, t } = useLanguage();
   const [selectedBranchIdx, setSelectedBranchIdx] = useState(0);
 
+  React.useEffect(() => {
+    setSelectedBranchIdx(0);
+  }, [examId]);
+
   const exam = defenceExamsMap[examId as ExamCategory] || defenceExamsMap.nda;
   const currentBranch = exam.branches[selectedBranchIdx] || exam.branches[0];
 

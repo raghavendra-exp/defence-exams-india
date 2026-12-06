@@ -13,7 +13,7 @@ export const ndaExamData: DefenceExam = {
   officialSource: {
     name: 'UPSC Official Examination Notification',
     url: 'https://upsc.gov.in',
-    lastVerified: '2026-09-15',
+    lastVerified: '2026-12-06',
     authority: 'Union Public Service Commission, Dholpur House, New Delhi'
   },
   overview: 'The National Defence Academy (NDA) at Khadakwasla, Pune, is the joint training academy for the Indian Army, Navy, and Air Force. Cadets train together for 3 years before proceeding to respective service academies (IMA, INA, AFA). It is one of the most prestigious officer-level entrance exams after 10+2 in India, open to both unmarried male and female candidates.',

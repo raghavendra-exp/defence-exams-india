@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { 
   HelpCircle, 
   Filter, 
@@ -8,14 +8,16 @@ import {
   BookmarkCheck, 
   BookOpen, 
   ShieldCheck,
-  RotateCcw
+  RotateCcw,
+  Loader2
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { useUserProgress } from '../context/UserProgressContext';
-import { allQuestions } from '../data/questions';
+import { allQuestions, loadExamQuestions, doesQuestionMatchExam } from '../data/questions';
 import { allDefenceExams } from '../data/exams';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { OfficialSourceBanner } from '../components/OfficialSourceBanner';
+import { Question } from '../types';
 
 interface PYQMasterPageProps {
   onNavigate: (routeId: string, params?: Record<string, string>) => void;
@@ -29,18 +31,38 @@ export const PYQMasterPage: React.FC<PYQMasterPageProps> = ({ onNavigate }) => {
   const [selectedDifficulty, setSelectedDifficulty] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [revealedSolutions, setRevealedSolutions] = useState<Record<string, boolean>>({});
+  const [examQuestions, setExamQuestions] = useState<Question[]>(allQuestions);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  useEffect(() => {
+    let isMounted = true;
+    if (selectedExam !== 'all') {
+      setIsLoading(true);
+      loadExamQuestions(selectedExam).then((qs) => {
+        if (isMounted) {
+          setExamQuestions(qs);
+          setIsLoading(false);
+        }
+      });
+    } else {
+      setExamQuestions(allQuestions);
+      setIsLoading(false);
+    }
+    return () => { isMounted = false; };
+  }, [selectedExam]);
 
   const pyqs = useMemo(() => {
-    return allQuestions.filter(q => {
+    return examQuestions.filter(q => {
       const isPyq = q.sourceType === 'VERIFIED PYQ' || q.sourceType === 'PYQ-STYLE';
-      const matchExam = selectedExam === 'all' || q.exam === selectedExam;
+      const matchExam = doesQuestionMatchExam(q.exam, selectedExam);
       const matchDiff = selectedDifficulty === 'all' || q.difficulty === selectedDifficulty;
       const matchQ = !searchQuery || 
         q.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        q.questionHi.toLowerCase().includes(searchQuery.toLowerCase()) ||
         q.topic.toLowerCase().includes(searchQuery.toLowerCase());
       return isPyq && matchExam && matchDiff && matchQ;
     }).slice(0, 50);
-  }, [selectedExam, selectedDifficulty, searchQuery]);
+  }, [examQuestions, selectedExam, selectedDifficulty, searchQuery]);
 
   return (
     <div className="space-y-6 animate-fadeIn">
@@ -129,6 +151,21 @@ export const PYQMasterPage: React.FC<PYQMasterPageProps> = ({ onNavigate }) => {
       </div>
 
       {/* PYQ List */}
+      {isLoading ? (
+        <div className="p-12 text-center rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <Loader2 className="h-8 w-8 animate-spin text-amber-500 mx-auto" />
+          <p className="text-xs font-semibold text-slate-500">
+            {lang === 'hi' ? 'आधिकारिक प्रश्न लोड हो रहे हैं...' : 'Loading verified past-year questions...'}
+          </p>
+        </div>
+      ) : pyqs.length === 0 ? (
+        <div className="p-12 text-center rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+          <HelpCircle className="h-10 w-10 text-slate-400 mx-auto" />
+          <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
+            {lang === 'hi' ? 'कोई मेल खाने वाला प्रश्न नहीं मिला।' : 'No matching PYQs found for this filter.'}
+          </p>
+        </div>
+      ) : (
       <div className="space-y-4">
         {pyqs.map((q, idx) => {
           const isRevealed = revealedSolutions[q.id];
@@ -230,6 +267,7 @@ export const PYQMasterPage: React.FC<PYQMasterPageProps> = ({ onNavigate }) => {
           );
         })}
       </div>
+      )}
     </div>
   );
 };

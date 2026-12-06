@@ -78,7 +78,7 @@ export const DesktopSidebar: React.FC<DesktopSidebarProps> = ({
     {
       group: lang === 'hi' ? 'परीक्षा एवं अभ्यास' : 'Testing & Preparation',
       items: [
-        { id: 'practice', label: lang === 'hi' ? 'प्रैक्टिस इंजन' : 'Practice Engine', icon: Sparkles, badge: '8,700+' },
+        { id: 'practice', label: lang === 'hi' ? 'प्रैक्टिस इंजन' : 'Practice Engine', icon: Sparkles, badge: '10K+' },
         { id: 'mock-tests', label: lang === 'hi' ? 'मॉक टेस्ट सिमुलेटर' : 'Official Mock Tests', icon: Timer, badge: 'Live' },
         { id: 'pyqs', label: lang === 'hi' ? 'विगत वर्ष प्रश्न (PYQ)' : 'PYQ Master', icon: HelpCircle },
         { id: 'syllabus', label: lang === 'hi' ? 'विस्तृत पाठ्यक्रम' : 'Syllabus Browser', icon: BookOpen },

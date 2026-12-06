@@ -17,7 +17,7 @@ import {
 import { useLanguage } from '../context/LanguageContext';
 import { useUserProgress } from '../context/UserProgressContext';
 import { allDefenceExams, defenceExamsMap } from '../data/exams';
-import { allQuestions, loadExamQuestions } from '../data/questions';
+import { allQuestions, loadExamQuestions, doesQuestionMatchExam } from '../data/questions';
 import { Breadcrumb } from '../components/Breadcrumb';
 import { ExamCategory, TestAttemptResult, Question } from '../types';
 
@@ -33,10 +33,16 @@ export const MockTestSimulatorPage: React.FC<MockTestSimulatorPageProps> = ({
   const { lang, t } = useLanguage();
   const { saveTestResult, addErrorNotebookItem } = useUserProgress();
 
-  const [selectedExamId, setSelectedExamId] = useState<string>(initialExamId);
+  const toUiExamId = (id: string) => (id === 'agniveer-air-force' ? 'agniveer-airforce' : id);
+
+  const [selectedExamId, setSelectedExamId] = useState<string>(toUiExamId(initialExamId));
   const [isTestActive, setIsTestActive] = useState<boolean>(false);
   const [testResult, setTestResult] = useState<TestAttemptResult | null>(null);
   const [mobileViewTab, setMobileViewTab] = useState<'question' | 'palette'>('question');
+
+  useEffect(() => {
+    setSelectedExamId(toUiExamId(initialExamId));
+  }, [initialExamId]);
 
   // Dynamic question loading
   const [examQuestions, setExamQuestions] = useState<Question[]>(allQuestions);
@@ -66,7 +72,7 @@ export const MockTestSimulatorPage: React.FC<MockTestSimulatorPageProps> = ({
 
   // Question pool for this mock test
   const mockQuestions = useMemo(() => {
-    const list = examQuestions.filter(q => q.exam === selectedExamId || q.exam === 'all');
+    const list = examQuestions.filter(q => doesQuestionMatchExam(q.exam, selectedExamId));
     // Take 30 balanced simulation questions for fast real-time mock
     return list.slice(0, 30);
   }, [examQuestions, selectedExamId]);
@@ -237,10 +243,15 @@ export const MockTestSimulatorPage: React.FC<MockTestSimulatorPageProps> = ({
 
           <button
             onClick={handleStartTest}
-            className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-black text-sm shadow-xl flex items-center justify-center gap-2 transition-all"
+            disabled={isLoading || mockQuestions.length === 0}
+            className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-black text-sm shadow-xl flex items-center justify-center gap-2 transition-all"
           >
             <Play className="h-5 w-5 text-slate-950 fill-current" />
-            <span>{lang === 'hi' ? 'मॉक टेस्ट शुरू करें' : 'Begin Mock Examination'}</span>
+            <span>
+              {isLoading
+                ? (lang === 'hi' ? 'प्रश्न लोड हो रहे हैं...' : 'Loading Questions...')
+                : (lang === 'hi' ? 'मॉक टेस्ट शुरू करें' : 'Begin Mock Examination')}
+            </span>
           </button>
         </div>
       )}
