@@ -2,6 +2,45 @@ import { CurrentAffairsItem } from '../../types';
 
 export const currentAffairsList: CurrentAffairsItem[] = [
   {
+    id: 'ca-def-2026-dec-3',
+    date: '2026-12-10',
+    headline: 'MoD Finalizes GSAT-7C IAF Satellite, Varunastra Torpedo & ₹661.5 Cr BrahMos Naval Contracts',
+    headlineHi: 'रक्षा मंत्रालय ने IAF उपग्रह GSAT-7C, वरुणास्त्र टॉरपीडो एवं ₹661.5 करोड़ के ब्रह्मोस नौसैनिक अनुबंधों को अंतिम रूप दिया',
+    category: 'Defence',
+    summary: 'Ministry of Defence finalized procurement contracts for the dedicated GSAT-7C military communications satellite for the Indian Air Force alongside smart anti-airfield weapons, Varunastra heavyweight torpedoes for the Indian Navy, and a ₹661.50 crore contract with BrahMos Aerospace for naval fire-control systems and launchers.',
+    summaryHi: 'रक्षा मंत्रालय ने वायु सेना के लिए समर्पित GSAT-7C सैन्य संचार उपग्रह, नौसेना के लिए वरुणास्त्र हैवीवेट टॉरपीडो तथा ब्रह्मोस एयरोस्पेस के साथ ₹661.50 करोड़ के नौसैनिक फायर-कंट्रोल अनुबंधों को मंजूरी दी।',
+    examRelevance: 'High-value procurement & defence indigenisation facts for CDS I 2027, AFCAT 01/2027 & NDA I 2027.',
+    source: 'Ministry of Defence Press Release',
+    tags: ['GSAT-7C', 'Varunastra', 'BrahMos', 'MoD'],
+    verifiedDate: '2026-12-12'
+  },
+  {
+    id: 'ca-def-2026-dec-4',
+    date: '2026-12-09',
+    headline: 'Wg Cdr Khushboo Gupta Becomes First Woman Officer to Command Operational Helicopter Unit in IAF',
+    headlineHi: 'विंग कमांडर खुशबू गुप्ता भारतीय वायु सेना में ऑपरेशनल हेलीकॉप्टर यूनिट की कमान संभालने वाली पहली महिला अधिकारी बनीं',
+    category: 'Appointments',
+    summary: 'Marking a historic milestone for women officers in the Indian Armed Forces, Wing Commander Khushboo Gupta became the first woman officer in the Indian Air Force to assume command of a frontline operational flying helicopter unit.',
+    summaryHi: 'भारतीय सशस्त्र बलों में महिला सशक्तिकरण का ऐतिहासिक कीर्तिमान बनाते हुए विंग कमांडर खुशबू गुप्ता ने IAF की एक फ्रंटलाइन ऑपरेशनल हेलीकॉप्टर फ्लाइंग यूनिट की कमान संभाली।',
+    examRelevance: 'Important First-in-Defence & Armed Forces Appointments question for AFCAT, CDS, NDA & SSB Interviews.',
+    source: 'Indian Air Force Official Briefing',
+    tags: ['IAF', 'Women in Defence', 'Appointments', 'First in India'],
+    verifiedDate: '2026-12-12'
+  },
+  {
+    id: 'ca-def-2026-dec-5',
+    date: '2026-12-08',
+    headline: 'GTRE Launches Indigenous 5th-Gen Fighter Aero-Engine Framework; Bharat Forge Consortium Leads AMCA Bid',
+    headlineHi: 'GTRE ने स्वदेशी 5वीं पीढ़ी के फाइटर इंजन ढांचे का शुभारंभ किया; AMCA प्रोटोटाइप हेतु भारत फोर्ज कंसोर्टियम अग्रणी',
+    category: 'Science & Tech',
+    summary: 'At DRDO’s Gas Turbine Research Establishment (GTRE) in Bengaluru on Dec 8, 2026, Defence Secretary Rajesh Kumar Singh inaugurated the strategic framework to co-develop an indigenous fifth-generation fighter aero-engine with full IP rights. Concurrently, a Bharat Forge-led consortium (with BEML & Data Patterns) emerged L1 bidder for the ₹15,000-cr AMCA 5-prototype program.',
+    summaryHi: 'बेंगलुरु स्थित GTRE में रक्षा सचिव राजेश कुमार सिंह ने पूर्ण बौद्धिक संपदा अधिकारों के साथ स्वदेशी 5वीं पीढ़ी के फाइटर जेट इंजन विकास का ढांचा लॉन्च किया; AMCA के 5 प्रोटोटाइप हेतु भारत फोर्ज नेतृत्व वाला कंसोर्टियम अग्रणी रहा।',
+    examRelevance: 'Top SSB Lecturette & Group Discussion topic alongside NDA/CDS Science & Defence Tech questions.',
+    source: 'DRDO / GTRE Bengaluru Official Update',
+    tags: ['AMCA', 'GTRE', '5th Gen Engine', 'DRDO'],
+    verifiedDate: '2026-12-12'
+  },
+  {
     id: 'ca-def-2026-dec-1',
     date: '2026-12-04',
     headline: 'Indian Navy Day 2026 Celebrated; INS Dega Designated Home Base for Rafale-Marine Fighters',

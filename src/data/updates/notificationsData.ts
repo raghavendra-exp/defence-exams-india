@@ -13,7 +13,7 @@ export const liveNotifications: NotificationItem[] = [
     applicationEnd: '2026-12-22',
     examDate: '2027-04-11',
     officialUrl: 'https://upsconline.nic.in',
-    verifiedDate: '2026-12-06',
+    verifiedDate: '2026-12-12',
     summary: 'UPSC has officially opened online OTR applications for 394 NDA & NA (I) 2027 vacancies across Army, Navy, Air Force & INAC. Last date to apply is 22 December 2026 (6:00 PM); written exam is on 11 April 2027.',
     summaryHi: 'यूपीएससी ने आर्मी, नेवी, एयरफोर्स एवं आईएनएसी के 394 पदों हेतु एनडीए (I) 2027 ऑनलाइन आवेदन आमंत्रित किए हैं। अंतिम तिथि 22 दिसंबर 2026 (शाम 6 बजे) और परीक्षा तिथि 11 अप्रैल 2027 है।'
   },
@@ -29,26 +29,26 @@ export const liveNotifications: NotificationItem[] = [
     applicationEnd: '2026-12-22',
     examDate: '2027-04-11',
     officialUrl: 'https://upsconline.nic.in',
-    verifiedDate: '2026-12-06',
+    verifiedDate: '2026-12-12',
     summary: 'Online applications are live for CDS (I) 2027 covering IMA (100), INA (26), AFA (32), OTA Men (275), and OTA Women (18). Apply via UPSC OTR portal by 22 Dec 2026 for the 11 April 2027 examination.',
     summaryHi: 'सीडीएस (I) 2027 के अंतर्गत आईएमए (100), आईएनए (26), एएफए (32), ओटीए पुरुष (275) एवं महिला (18) हेतु आवेदन 22 दिसंबर 2026 तक खुले हैं। परीक्षा 11 अप्रैल 2027 को होगी।'
   },
   {
     id: 'notif-afcat-1-2027',
     examId: 'afcat',
-    title: 'IAF AFCAT 01/2027 Registration Closing Soon (Deadline: 11 Dec 2026)',
-    titleHi: 'भारतीय वायु सेना एएफकैट 01/2027 आवेदन अंतिम चरण में (अंतिम तिथि: 11 दिसंबर)',
+    title: 'IAF AFCAT 01/2027 Deadline Extended to 18 Dec 2026 (Flying & Ground Duty)',
+    titleHi: 'भारतीय वायु सेना एएफकैट 01/2027 आवेदन अंतिम तिथि 18 दिसंबर 2026 तक विस्तारित',
     type: 'Deadline',
     status: 'Live',
     notificationDate: '2026-11-11',
     applicationStart: '2026-11-12',
-    applicationEnd: '2026-12-11',
+    applicationEnd: '2026-12-18',
     admitCardDate: '2027-01-27',
     examDate: '2027-01-31',
     officialUrl: 'https://afcat.cdac.in',
-    verifiedDate: '2026-12-06',
-    summary: 'Indian Air Force invites applications for Flying Branch and Ground Duty (Technical & Non-Technical) courses commencing Jan 2028. Online form closes 11 Dec 2026 (11:30 PM); Exam on 31 January 2027.',
-    summaryHi: 'जनवरी 2028 से प्रारंभ होने वाले फ्लाइंग एवं ग्राउंड ड्यूटी पाठ्यक्रमों हेतु आवेदन 11 दिसंबर 2026 (रात 11:30 बजे) तक खुले हैं। एएफकैट परीक्षा 31 जनवरी 2027 को आयोजित होगी।'
+    verifiedDate: '2026-12-12',
+    summary: 'IAF extended the AFCAT 01/2027 online registration deadline from 11 Dec to 18 Dec 2026 for Flying, Ground Duty (Tech/Non-Tech), NCC Special & GATE Score entries. Exam remains scheduled for 31 January 2027.',
+    summaryHi: 'भारतीय वायु सेना ने एएफकैट 01/2027 ऑनलाइन आवेदन की अंतिम तिथि 11 दिसंबर से बढ़ाकर 18 दिसंबर 2026 कर दी है। लिखित परीक्षा 31 जनवरी 2027 को आयोजित होगी।'
   },
   {
     id: 'notif-agniveervayu-psl-2027',

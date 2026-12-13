@@ -75,7 +75,7 @@ export const CurrentAffairsPage: React.FC<CurrentAffairsPageProps> = ({ onNaviga
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-xs text-xs">
         {/* Category Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-thin">
-          {['all', 'Defence', 'Exercises', 'Appointments'].map((cat) => (
+          {['all', 'Defence', 'Science & Tech', 'Exercises', 'Appointments'].map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
